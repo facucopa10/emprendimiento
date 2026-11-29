@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mi Emprendimiento</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#f8f7f5;--bg2:#fff;--fg:#1a1a1a;--fg2:#666;--border:#e5e3df;--accent:#2563eb;--success:#16a34a;--success-bg:#f0fdf4;--danger:#dc2626;--danger-bg:#fef2f2;--warning:#d97706;--warning-bg:#fffbeb;--radius:12px;--shadow:0 1px 4px rgba(0,0,0,.08);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111;--bg2:#1c1c1e;--fg:#f5f5f5;--fg2:#999;--border:#2c2c2e;--accent:#3b82f6;--success:#4ade80;--success-bg:#052e16;--danger:#f87171;--danger-bg:#450a0a;--warning:#fbbf24;--warning-bg:#451a03;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111;--bg2:#1c1c1e;--fg:#f5f5f5;--fg2:#999;--border:#2c2c2e;--accent:#3b82f6;--success:#4ade80;--success-bg:#052e16;--danger:#f87171;--danger-bg:#450a0a;--warning:#fbbf24;--warning-bg:#451a03;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Inter',sans-serif;background:var(--bg);color:var(--fg);font-size:15px}
+#wrap{display:flex;flex-direction:column;height:100%;max-width:480px;margin:0 auto}
+.header{background:var(--bg2);border-bottom:1px solid var(--border);flex-shrink:0;padding-top:env(safe-area-inset-top,0px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding-block:14px}
+.header h1{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700}
+.sync-btn{background:none;border:none;cursor:pointer;color:var(--fg2);font-size:1.3rem;padding:4px 8px;border-radius:8px}
+.nav{display:flex}
+.nav-btn{flex:1;background:none;border:none;cursor:pointer;color:var(--fg2);font-size:.78rem;font-weight:500;padding:8px 4px;border-bottom:2px solid transparent;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav-btn .icon{font-size:1.1rem}
+.nav-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.content{flex:1;overflow-y:auto;padding:16px max(16px,env(safe-area-inset-right,0px)) max(80px,calc(env(safe-area-inset-bottom,0px)+16px)) max(16px,env(safe-area-inset-left,0px))}
+.section{display:none}.section.active{display:block}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.card-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card-title{font-weight:600;font-size:.95rem}
+.card-sub{font-size:.8rem;color:var(--fg2);margin-top:2px}
+.pill{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:600}
+.pill-ok{background:var(--success-bg);color:var(--success)}
+.pill-no{background:var(--danger-bg);color:var(--danger)}
+.pill-par{background:var(--warning-bg);color:var(--warning)}
+.amount{font-family:'Space Grotesk',sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.col-danger{color:var(--danger)}.col-success{color:var(--success)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.stat-label{font-size:.72rem;color:var(--fg2);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.stat-value{font-family:'Space Grotesk',sans-serif;font-size:1.25rem;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;border:none;font-family:inherit}
+.btn:active{opacity:.8}.btn-primary{background:var(--accent);color:#fff}
+.btn-success{background:var(--success);color:#fff}.btn-ghost{background:var(--border);color:var(--fg)}
+.btn-sm{padding:5px 10px;font-size:.78rem}.btn:disabled{opacity:.5;cursor:not-allowed}
+.fab{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px)+76px);right:max(16px,env(safe-area-inset-right,0px));width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;font-size:1.5rem;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(37,99,235,.4);display:flex;align-items:center;justify-content:center;z-index:10}
+.fab:active{transform:scale(.93)}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;align-items:flex-end;justify-content:center}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--bg2);border-radius:20px 20px 0 0;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:20px max(20px,env(safe-area-inset-right,0px)) max(32px,calc(env(safe-area-inset-bottom,0px)+20px)) max(20px,env(safe-area-inset-left,0px))}
+.modal-drag{width:36px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 16px}
+.modal h2{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;margin-bottom:16px}
+.form-group{margin-bottom:14px}
+label{display:block;font-size:.82rem;font-weight:600;color:var(--fg2);margin-bottom:6px}
+input,select,textarea{width:100%;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-size:.9rem;font-family:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:60px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.empty{text-align:center;padding:48px 16px;color:var(--fg2)}
+.empty-icon{font-size:2.5rem;margin-bottom:12px}
+.sep{height:1px;background:var(--border);margin:10px 0}
+.section-title{font-family:'Space Grotesk',sans-serif;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--fg2);margin-bottom:10px}
+.toast{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px)+90px);left:50%;transform:translateX(-50%) translateY(20px);background:#1a1a1a;color:#fff;padding:10px 20px;border-radius:999px;font-size:.85rem;font-weight:500;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:100;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.err-banner{background:var(--danger-bg);color:var(--danger);border-radius:8px;padding:10px 14px;font-size:.85rem;margin-bottom:12px;display:none}
+.err-banner.show{display:block}
+#loadScreen{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:50;padding:32px;text-align:center}
+#loadScreen h2{font-family:'Space Grotesk',sans-serif;font-size:1.3rem}
+#loadScreen p{color:var(--fg2);font-size:.9rem;max-width:300px}
+.spin{font-size:2.2rem;animation:sp 1s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="loadScreen">
+  <div class="spin" id="spinIcon">⟳</div>
+  <h2>Mi Emprendimiento</h2>
+  <p id="loadMsg">Cargando datos...</p>
+</div>
+<div id="wrap" style="display:none">
+  <div class="header">
+    <div class="header-top">
+      <h1>📦 Mi Emprendimiento</h1>
+      <button class="sync-btn" id="btnSync">↻</button>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" data-tab="resumen"><span class="icon">📊</span>Resumen</button>
+      <button class="nav-btn" data-tab="clientes"><span class="icon">👥</span>Clientes</button>
+      <button class="nav-btn" data-tab="ventas"><span class="icon">🛍️</span>Ventas</button>
+      <button class="nav-btn" data-tab="deudas"><span class="icon">💰</span>Deudas</button>
+    </nav>
+  </div>
+  <div class="content">
+    <div class="err-banner" id="errBanner"></div>
+    <section class="section active" id="tab-resumen">
+      <div class="stats">
+        <div class="stat"><div class="stat-label">Total cobrado</div><div class="stat-value" id="sCobrado">$0</div></div>
+        <div class="stat"><div class="stat-label">Total adeudado</div><div class="stat-value col-danger" id="sAdeudado">$0</div></div>
+        <div class="stat"><div class="stat-label">Ventas del mes</div><div class="stat-value" id="sVentasMes">0</div></div>
+        <div class="stat"><div class="stat-label">Clientes con deuda</div><div class="stat-value" id="sClientesDeuda">0</div></div>
+      </div>
+      <div class="section-title">Deudas pendientes</div>
+      <div id="resumenDeudas"></div>
+    </section>
+    <section class="section" id="tab-clientes"><div id="listaClientes"></div></section>
+    <section class="section" id="tab-ventas"><div id="listaVentas"></div></section>
+    <section class="section" id="tab-deudas"><div id="listaDeudas"></div></section>
+  </div>
+</div>
+<button class="fab" id="fab">+</button>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="mElegir">
+  <div class="modal">
+    <div class="modal-drag"></div>
+    <h2>¿Qué querés agregar?</h2>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button class="btn btn-primary" style="justify-content:center;padding:14px" onclick="closeM('mElegir');openM('mVenta')">🛍️ Nueva Venta</button>
+      <button class="btn btn-ghost" style="justify-content:center;padding:14px" onclick="closeM('mElegir');openM('mCliente')">👤 Nuevo Cliente</button>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="mCliente">
+  <div class="modal">
+    <div class="modal-drag"></div>
+    <h2>Nuevo Cliente</h2>
+    <div class="form-group"><label>Nombre *</label><input type="text" id="cNombre" placeholder="Ej: María García"></div>
+    <div class="form-group"><label>Teléfono (opcional)</label><input type="tel" id="cTel" placeholder="Ej: 11 1234-5678"></div>
+    <div class="form-group"><label>Notas (opcional)</label><textarea id="cNotas" placeholder="Dirección, referencia..."></textarea></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeM('mCliente')">Cancelar</button>
+      <button class="btn btn-primary" style="flex:2" id="btnGuardarCliente">Guardar cliente</button>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="mVenta">
+  <div class="modal">
+    <div class="modal-drag"></div>
+    <h2>Nueva Venta</h2>
+    <div class="form-group"><label>Cliente *</label><select id="vCliente"><option value="">Seleccionar...</option></select></div>
+    <div class="form-group"><label>Producto / Descripción *</label><input type="text" id="vDesc" placeholder="Ej: Remera talle M azul"></div>
+    <div class="form-row">
+      <div class="form-group"><label>Monto total ($) *</label><input type="number" id="vMonto" placeholder="0" min="0" step="1"></div>
+      <div class="form-group"><label>Pagó ahora ($)</label><input type="number" id="vPago" placeholder="0" min="0" step="1"></div>
+    </div>
+    <div class="form-group"><label>Fecha</label><input type="date" id="vFecha"></div>
+    <div class="form-group"><label>Notas (opcional)</label><textarea id="vNotas" placeholder="Observaciones..."></textarea></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeM('mVenta')">Cancelar</button>
+      <button class="btn btn-primary" style="flex:2" id="btnGuardarVenta">Guardar venta</button>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="mPago">
+  <div class="modal">
+    <div class="modal-drag"></div>
+    <h2>Registrar pago</h2>
+    <div id="pagoInfo" style="font-size:.9rem;color:var(--fg2);margin-bottom:14px"></div>
+    <div class="form-group"><label>Monto que paga ahora ($) *</label><input type="number" id="pMonto" placeholder="0" min="0" step="1"></div>
+    <div class="form-group"><label>Notas (opcional)</label><input type="text" id="pNotas" placeholder="Ej: pagó en efectivo"></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeM('mPago')">Cancelar</button>
+      <button class="btn btn-success" style="flex:2" id="btnConfPago">Registrar pago</button>
+    </div>
+  </div>
+</div>
+<script>
+const PROJECT='mi-emprendimiento-103f8';
+const KEY='AIzaSyD-k7mBQwk99ooPHnKWkdUxxb_FGaIQnNE';
+const BASE=`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
+function toFS(obj){const f={};for(const[k,v]of Object.entries(obj)){if(v===null||v===undefined)continue;if(typeof v==='string')f[k]={stringValue:v};else if(typeof v==='number')f[k]={doubleValue:v};else if(typeof v==='boolean')f[k]={booleanValue:v};else if(Array.isArray(v))f[k]={arrayValue:{values:v.map(toFSVal)}};else if(typeof v==='object')f[k]={mapValue:{fields:toFS(v)}};}return f;}
+function toFSVal(v){if(typeof v==='string')return{stringValue:v};if(typeof v==='number')return{doubleValue:v};if(typeof v==='boolean')return{booleanValue:v};if(Array.isArray(v))return{arrayValue:{values:v.map(toFSVal)}};if(v&&typeof v==='object')return{mapValue:{fields:toFS(v)}};return{nullValue:null};}
+function fromDoc(doc){const id=doc.name.split('/').pop();return{id,...fromFields(doc.fields||{})};}
+function fromFields(fields){const obj={};for(const[k,v]of Object.entries(fields))obj[k]=fromFSVal(v);return obj;}
+function fromFSVal(v){if('stringValue'in v)return v.stringValue;if('doubleValue'in v)return v.doubleValue;if('integerValue'in v)return Number(v.integerValue);if('booleanValue'in v)return v.booleanValue;if('timestampValue'in v)return v.timestampValue;if('nullValue'in v)return null;if('arrayValue'in v)return(v.arrayValue.values||[]).map(fromFSVal);if('mapValue'in v)return fromFields(v.mapValue.fields||{});return null;}
+async function fsGet(col){const r=await fetch(`${BASE}/${col}?key=${KEY}&pageSize=200`);if(!r.ok)throw new Error(`GET ${col}: ${r.status}`);const j=await r.json();return(j.documents||[]).map(fromDoc);}
+async function fsAdd(col,data){const r=await fetch(`${BASE}/${col}?key=${KEY}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:toFS(data)})});if(!r.ok){const t=await r.text();throw new Error(`POST: ${r.status} ${t}`);}return fromDoc(await r.json());}
+async function fsPatch(col,id,data){const fields=toFS(data);const mask=Object.keys(fields).map(k=>`updateMask.fieldPaths=${encodeURIComponent(k)}`).join('&');const r=await fetch(`${BASE}/${col}/${id}?${mask}&key=${KEY}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields})});if(!r.ok){const t=await r.text();throw new Error(`PATCH: ${r.status} ${t}`);}return fromDoc(await r.json());}
+let clientes=[],ventas=[],pagoVentaId=null;
+const hoy=()=>new Date().toISOString().split('T')[0];
+const fmt=n=>'$'+Number(n||0).toLocaleString('es-AR',{minimumFractionDigits:0,maximumFractionDigits:2});
+function toast(msg,dur=2200){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),dur);}
+function showErr(msg){const el=document.getElementById('errBanner');el.textContent='⚠️ '+msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),8000);}
+async function cargar(){const[c,v]=await Promise.all([fsGet('clientes'),fsGet('ventas')]);clientes=c.sort((a,b)=>a.nombre.localeCompare(b.nombre));ventas=v.sort((a,b)=>(b.fecha||'')>(a.fecha||'')?1:-1);renderAll();}
+async function init(){try{await cargar();document.getElementById('loadScreen').style.display='none';document.getElementById('wrap').style.display='flex';}catch(e){document.getElementById('spinIcon').textContent='⚠️';document.getElementById('spinIcon').style.animation='none';document.getElementById('loadMsg').textContent='Error: '+e.message;console.error(e);}}
+function openM(id){document.getElementById(id).classList.add('open');if(id==='mVenta'){document.getElementById('vFecha').value=hoy();const sel=document.getElementById('vCliente');sel.innerHTML='<option value="">Seleccionar...</option>';clientes.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.nombre;sel.appendChild(o);});}}
+function closeM(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-backdrop').forEach(el=>el.addEventListener('click',e=>{if(e.target===el)closeM(el.id);}));
+document.getElementById('fab').addEventListener('click',()=>openM('mElegir'));
+document.querySelectorAll('.nav-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));btn.classList.add('active');document.getElementById('tab-'+btn.dataset.tab).classList.add('active');});});
+document.getElementById('btnGuardarCliente').addEventListener('click',async()=>{const nombre=document.getElementById('cNombre').value.trim();if(!nombre){toast('Ingresá el nombre');return;}const btn=document.getElementById('btnGuardarCliente');btn.disabled=true;btn.textContent='Guardando...';try{const doc=await fsAdd('clientes',{nombre,tel:document.getElementById('cTel').value.trim(),notas:document.getElementById('cNotas').value.trim(),creadoEn:hoy()});clientes.push(doc);clientes.sort((a,b)=>a.nombre.localeCompare(b.nombre));closeM('mCliente');['cNombre','cTel','cNotas'].forEach(id=>document.getElementById(id).value='');toast('✓ Cliente guardado');renderAll();}catch(e){showErr('No se pudo guardar: '+e.message);}finally{btn.disabled=false;btn.textContent='Guardar cliente';}});
+document.getElementById('btnGuardarVenta').addEventListener('click',async()=>{const clienteId=document.getElementById('vCliente').value;const desc=document.getElementById('vDesc').value.trim();const monto=parseFloat(document.getElementById('vMonto').value)||0;const pago=parseFloat(document.getElementById('vPago').value)||0;if(!clienteId){toast('Seleccioná un cliente');return;}if(!desc){toast('Ingresá una descripción');return;}if(monto<=0){toast('Ingresá el monto');return;}if(pago>monto){toast('El pago no puede superar el monto');return;}const cliente=clientes.find(c=>c.id===clienteId);const btn=document.getElementById('btnGuardarVenta');btn.disabled=true;btn.textContent='Guardando...';try{const data={clienteId,clienteNombre:cliente?.nombre||'',descripcion:desc,monto,pagado:pago,pagos:pago>0?[{monto:pago,fecha:hoy(),notas:'Pago inicial'}]:[],fecha:document.getElementById('vFecha').value||hoy(),notas:document.getElementById('vNotas').value.trim(),creadoEn:hoy()};const doc=await fsAdd('ventas',data);ventas.unshift(doc);closeM('mVenta');['vCliente','vDesc','vMonto','vPago','vNotas'].forEach(id=>document.getElementById(id).value='');toast('✓ Venta guardada');renderAll();}catch(e){showErr('No se pudo guardar: '+e.message);}finally{btn.disabled=false;btn.textContent='Guardar venta';}});
+function abrirPago(ventaId){pagoVentaId=ventaId;const v=ventas.find(x=>x.id===ventaId);if(!v)return;const deuda=v.monto-(v.pagado||0);document.getElementById('pagoInfo').innerHTML=`<strong>${v.descripcion}</strong> — ${v.clienteNombre}<br>Deuda: <strong style="color:var(--danger)">${fmt(deuda)}</strong>`;document.getElementById('pMonto').value='';document.getElementById('pNotas').value='';openM('mPago');}
+document.getElementById('btnConfPago').addEventListener('click',async()=>{if(!pagoVentaId)return;const v=ventas.find(x=>x.id===pagoVentaId);const monto=parseFloat(document.getElementById('pMonto').value)||0;const deuda=v.monto-(v.pagado||0);if(monto<=0){toast('Ingresá el monto');return;}if(monto>deuda+0.01){toast('El pago supera la deuda');return;}const btn=document.getElementById('btnConfPago');btn.disabled=true;btn.textContent='Guardando...';try{const nuevoPagado=(v.pagado||0)+monto;const pagos=[...(v.pagos||[]),{monto,fecha:hoy(),notas:document.getElementById('pNotas').value.trim()}];await fsPatch('ventas',pagoVentaId,{pagado:nuevoPagado,pagos});const idx=ventas.findIndex(x=>x.id===pagoVentaId);if(idx>=0){ventas[idx].pagado=nuevoPagado;ventas[idx].pagos=pagos;}closeM('mPago');toast('✓ Pago registrado');renderAll();}catch(e){showErr('Error al guardar pago: '+e.message);}finally{btn.disabled=false;btn.textContent='Registrar pago';}});
+document.getElementById('btnSync').addEventListener('click',async()=>{const btn=document.getElementById('btnSync');btn.textContent='...';btn.disabled=true;try{await cargar();toast('✓ Datos actualizados');}catch(e){showErr('Error: '+e.message);}finally{btn.textContent='↻';btn.disabled=false;}});
+function renderResumen(){const totalCobrado=ventas.reduce((s,v)=>s+(v.pagado||0),0);const totalAdeudado=ventas.reduce((s,v)=>s+Math.max(0,v.monto-(v.pagado||0)),0);const mes=hoy().slice(0,7);const ventasMes=ventas.filter(v=>(v.fecha||'').startsWith(mes)).length;const cDeuda=new Set(ventas.filter(v=>(v.monto-(v.pagado||0))>0.01).map(v=>v.clienteId)).size;document.getElementById('sCobrado').textContent=fmt(totalCobrado);document.getElementById('sAdeudado').textContent=fmt(totalAdeudado);document.getElementById('sVentasMes').textContent=ventasMes;document.getElementById('sClientesDeuda').textContent=cDeuda;const conDeuda=ventas.filter(v=>(v.monto-(v.pagado||0))>0.01).sort((a,b)=>(b.monto-(b.pagado||0))-(a.monto-(a.pagado||0))).slice(0,5);const el=document.getElementById('resumenDeudas');el.innerHTML=conDeuda.length?conDeuda.map(v=>{const d=v.monto-(v.pagado||0);return`<div class="card"><div class="card-row"><div><div class="card-title" style="font-size:.9rem">${v.clienteNombre}</div><div class="card-sub">${v.descripcion}</div></div><div style="display:flex;align-items:center;gap:8px"><span class="amount col-danger" style="font-size:.95rem">${fmt(d)}</span><button class="btn btn-success btn-sm" onclick="abrirPago('${v.id}')">Pagar</button></div></div></div>`;}).join(''):'<div class="empty" style="padding:20px"><div class="empty-icon">✅</div><p>Sin deudas pendientes</p></div>';}
+function renderClientes(){const el=document.getElementById('listaClientes');if(!clientes.length){el.innerHTML='<div class="empty"><div class="empty-icon">👤</div><p>Todavía no hay clientes.<br>Tocá + para agregar uno.</p></div>';return;}el.innerHTML=clientes.map(c=>{const vc=ventas.filter(v=>v.clienteId===c.id);const deuda=vc.reduce((s,v)=>s+(v.monto-(v.pagado||0)),0);const total=vc.reduce((s,v)=>s+v.monto,0);return`<div class="card"><div class="card-row"><div><div class="card-title">${c.nombre}</div>${c.tel?`<div class="card-sub">📞 ${c.tel}</div>`:''}</div><span class="pill ${deuda>0.01?'pill-no':'pill-ok'}">${deuda>0.01?'Debe '+fmt(deuda):'Al día'}</span></div><div style="margin-top:10px;font-size:.82rem;color:var(--fg2)">${vc.length} venta${vc.length!==1?'s':''} · Total ${fmt(total)}</div>${c.notas?`<div style="margin-top:6px;font-size:.82rem;color:var(--fg2)">📝 ${c.notas}</div>`:''}</div>`;}).join('');}
+function renderVentas(){const el=document.getElementById('listaVentas');if(!ventas.length){el.innerHTML='<div class="empty"><div class="empty-icon">🛍️</div><p>Todavía no hay ventas.<br>Tocá + para agregar una.</p></div>';return;}el.innerHTML=[...ventas].map(v=>{const d=v.monto-(v.pagado||0);const cls=d<=0.01?'pill-ok':v.pagado>0?'pill-par':'pill-no';const txt=d<=0.01?'Pagado':v.pagado>0?'Parcial':'Sin pagar';return`<div class="card"><div class="card-row"><div style="min-width:0"><div class="card-title">${v.descripcion}</div><div class="card-sub">${v.clienteNombre} · ${v.fecha||''}</div></div><div style="text-align:right;flex-shrink:0"><div class="amount" style="font-size:1rem">${fmt(v.monto)}</div><span class="pill ${cls}" style="margin-top:4px;display:block">${txt}</span></div></div>${d>0.01?`<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><span style="font-size:.85rem;color:var(--fg2)">Debe: <strong style="color:var(--danger)">${fmt(d)}</strong></span><button class="btn btn-success btn-sm" onclick="abrirPago('${v.id}')">💵 Pagar</button></div>`:''}${v.notas?`<div style="margin-top:8px;font-size:.82rem;color:var(--fg2)">📝 ${v.notas}</div>`:''}</div>`;}).join('');}
+function renderDeudas(){const el=document.getElementById('listaDeudas');const conDeuda=ventas.filter(v=>(v.monto-(v.pagado||0))>0.01);if(!conDeuda.length){el.innerHTML='<div class="empty"><div class="empty-icon">🎉</div><p>¡Todo cobrado!</p></div>';return;}const grupos={};conDeuda.forEach(v=>{if(!grupos[v.clienteId])grupos[v.clienteId]={nombre:v.clienteNombre,ventas:[]};grupos[v.clienteId].ventas.push(v);});el.innerHTML=Object.values(grupos).map(g=>{const total=g.ventas.reduce((s,v)=>s+(v.monto-(v.pagado||0)),0);return`<div class="card"><div class="card-row"><div class="card-title">${g.nombre}</div><div class="amount col-danger">${fmt(total)}</div></div><div class="sep"></div>${g.ventas.map(v=>{const d=v.monto-(v.pagado||0);return`<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:.85rem"><span style="color:var(--fg2);min-width:0;margin-right:8px">${v.descripcion} <span style="font-size:.75rem">(${v.fecha||''})</span></span><div style="display:flex;align-items:center;gap:6px;flex-shrink:0"><span style="color:var(--danger);font-weight:600">${fmt(d)}</span><button class="btn btn-success btn-sm" onclick="abrirPago('${v.id}')">Pagar</button></div></div>`;}).join('')}</div>`;}).join('');}
+function renderAll(){renderResumen();renderClientes();renderVentas();renderDeudas();}
+init();
+</script>
+</body>
+</html>
